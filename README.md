@@ -1,179 +1,125 @@
-# Global Climate Analysis: CO₂, Greenhouse Gas Emissions & Temperature Trends (1950-2024)
+# Global Emissions and Temperature (1950-2024)
 
-**75 years of global climate data - exploring how CO₂ emissions, greenhouse gas emissions, surface temperatures, and geographic patterns have changed over time.**
+A 75-year exploratory analysis of country-level CO₂ emissions, greenhouse gases and mean surface temperatures, with comparisons by source, geography, climate normals and time-series correlation.
 
-![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white) [![Kaggle Notebook](https://img.shields.io/badge/Kaggle-Notebook-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/code/lucalullo/global-emissions-and-temperature-1950-2024)
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white) ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg) [![Kaggle](https://img.shields.io/badge/Kaggle-Notebook-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/code/lucalullo/global-emissions-and-temperature-1950-2024)
 
-[Kaggle notebook](https://www.kaggle.com/code/lucalullo/global-emissions-and-temperature-1950-2024) · [GitHub profile](https://github.com/lucalullo)
+[Kaggle notebook](https://www.kaggle.com/code/lucalullo/global-emissions-and-temperature-1950-2024) · [GitHub repository](https://github.com/lucalullo/global-emissions-and-temperature-1950-2024) · [Original notebook](global-emissions-and-temperature-1950-2024.ipynb)
 
-## At a glance
+[![CO₂ and greenhouse gas emissions increased from 1950 to 2024; the country-mean difference between 30-year temperature normals is +0.78°C. Correlations weaken after differencing.](project-infographic.png)](project-infographic.png)
 
-| | |
-|---|---|
-| **Period** | 1950-2024 |
-| **Geographic scope** | Global, with country-level comparisons |
-| **Focus** | CO₂ emissions, greenhouse gas emissions, surface temperature trends |
-| **Sources** | Three country-level climate datasets published on Kaggle |
-| **Data** | Global emissions, emission sources, per-capita indicators, and country-level temperatures |
-| **Methods** | Exploratory data analysis, time-series comparisons, Pearson correlations |
-| **Stack** | Python, pandas, NumPy, Matplotlib, Seaborn, Plotly, Jupyter |
+[View full-size infographic](project-infographic.png)
 
-## Key findings
+## Overview
 
-The original notebook highlights six long-term patterns:
-
-1. **CO₂ emissions:** global annual emissions increase from 5,792 MtCO₂ in 1950 to 37,393 MtCO₂ in 2024, approximately **+546%**.
-2. **Greenhouse gas emissions:** global annual emissions grow from 17,040 to 54,412 MtCO₂eq, approximately **+219%**.
-3. **Surface temperature:** the dataset's reported mean temperature increases from 18.69°C to 20.34°C, a difference of **+1.65°C**.
-4. **Emission sources:** natural gas records the largest relative increase among the examined CO₂ sources, rising from 353 to 8,009 MtCO₂ (**+2,168%**).
-5. **Geographic differences:** China becomes the largest annual CO₂ emitter, while some of the strongest reported country-level temperature increases occur in Central Asia.
-6. **Statistical relationships:** global emissions and mean temperature exhibit strong positive correlations across the observed period.
-
-### Key indicators
-
-| Indicator | 1950 | 2024 | Change |
-|---|---:|---:|---:|
-| Global CO₂ emissions | 5,792 MtCO₂ | 37,393 MtCO₂ | **+546%** |
-| Global GHG emissions | 17,040 MtCO₂eq | 54,412 MtCO₂eq | **+219%** |
-| Reported mean temperature | 18.69°C | 20.34°C | **+1.65°C** |
-| Largest annual CO₂ emitter | USA | China | - |
-| Natural gas CO₂ emissions | 353 MtCO₂ | 8,009 MtCO₂ | **+2,168%** |
-
-These are descriptive findings from the analyzed datasets, not causal claims about individual climate drivers. The reported temperature series should not automatically be interpreted as a standard global temperature anomaly relative to a pre-industrial baseline.
+The notebook combines three country-level datasets to examine the evolution and geographic distribution of emissions and temperatures. It separates annual endpoint comparisons from 30-year climate normals and contrasts correlations on levels with correlations on first differences.
 
 ## Methodology
 
+- Inspect three datasets: 199 countries for CO₂ and GHG, and 196 for temperature (saved cell 6).
+- Sum available national emission values by year; calculate the unweighted arithmetic mean of national mean temperatures.
+- Compare coal, oil, gas and cement emissions, country totals, per-capita figures and shares of total emissions.
+- Compare 1951-1980 and 1991-2020 country-level climate normals, and visualize geographic patterns.
+- Compute Pearson correlations on levels and first differences, and apply the Augmented Dickey-Fuller test to the level series.
+- Compare territorial and consumption-based CO₂ for the latest available consumption year, 2023.
+
 ```text
-Global climate datasets
-          |
-          v
-    Data inspection
-          |
-          v
-Global emissions and temperature trends
-          |
-          v
-  Emission source analysis
-          |
-          v
-Country rankings and comparisons
-          |
-          v
-  Geographic visualizations
-          |
-          v
-  Statistical correlations
-          |
-          v
-Interpretation and limitations
+Three country-level datasets
+    → Annual aggregation + country comparisons
+    → 30-year climate normals + first differences
+    → Descriptive interpretation
 ```
 
-### What the notebook visualizes
+## Observed results
 
-- **Global emissions (1950-2024):** annual CO₂ and greenhouse gas emissions, including decade-over-decade growth comparisons.
-- **Temperature trends (1950-2024):** reported mean surface temperatures and long-term changes.
-- **Emission sources:** coal, oil, natural gas, and cement contributions through stacked area charts and percentage-share visualizations.
-- **Country emissions:** top 15 CO₂ and GHG emitters in 2024, per-capita emissions, and the cumulative contribution of the five largest emitters.
-- **Country-level warming:** temperature changes between 1950 and 2024, country rankings, and five-year rolling averages.
-- **Geographic patterns:** choropleth maps of per-capita CO₂ emissions and temperature changes, including an animated emissions map.
-- **Statistical relationships:** correlation matrices and scatter plots with linear trend lines comparing emissions and temperatures.
+The following values come from the saved notebook outputs, not a new data extraction.
 
-### Selected results
+| Indicator | Earlier value | Later value | Change |
+| --- | ---: | ---: | ---: |
+| CO₂ emissions total (MtCO₂) | 5,792 (1950) | 37,393 (2024) | +545.6% |
+| GHG emissions total (MtCO₂eq) | 17,040 (1950) | 54,412 (2024) | +219.3% |
+| Unweighted mean of national mean temperatures | 18.69°C (1950) | 20.34°C (2024) | +1.65°C |
+| Mean country-level temperature difference between 30-year normals | 1951-1980 | 1991-2020 | +0.78°C |
 
-**Emission sources**
+Among the analyzed countries, Mongolia records the largest difference between the two 30-year normals (+1.48°C). Natural gas CO₂ emissions grow from about 353 to 8,009 MtCO₂, the largest relative increase among the four sources studied. In the 2023 territorial/consumption comparison, Italy has 312.3 MtCO₂ territorial versus 429.0 MtCO₂ consumption-based (+37.4%), among countries meeting the notebook's filter.
 
-Natural gas CO₂ emissions increase from **353 MtCO₂ to 8,009 MtCO₂ (+2,168%)**, representing the largest relative growth among the four examined sources.
+| Pearson correlation with temperature | Annual levels | First differences |
+| --- | ---: | ---: |
+| CO₂ | 0.895 | -0.154 |
+| GHG | 0.889 | -0.093 |
 
-The analysis also highlights the growing contribution of China and India to global emissions from the 2000s onward.
+The level-series ADF p-values are 0.975, 0.872 and 0.999 for CO₂, GHG and temperature respectively. The test does not reject a unit root at the 5% level. The strong level correlations weaken after differencing; these exploratory results do not isolate causal effects or test a physical climate model.
 
-**Country-level comparisons**
+Evidence: cells 6, 10, 14-18, 23, 31 and 34-36 (one-based notebook positions).
 
-The notebook examines total emissions, per-capita emissions, and national shares of global emissions.
+## Getting started
 
-Selected observations from the analyzed data include:
+### Requirements
 
-- **China:** approximately 32.9% of global CO₂ emissions and 8.7 tonnes per capita in 2024.
-- **Saudi Arabia and Kuwait:** reported per-capita CO₂ emissions exceeding 20 tonnes, with some values above 40 tonnes.
-- **Top five emitters:** their combined contribution is tracked over time against the rest of the world.
+Python 3, Jupyter, pandas, NumPy, Matplotlib, Seaborn, Plotly and statsmodels.
 
-**Temperature changes**
+For local study, install the main dependencies in a suitable Python environment:
 
-The largest reported country-level temperature increases between 1950 and 2024 include:
+```bash
+python -m pip install jupyter pandas numpy matplotlib seaborn plotly statsmodels
+```
 
-| Country | Temperature change |
-|---|---:|
-| Uzbekistan | **+3.48°C** |
-| Kazakhstan | **+3.29°C** |
-| Kyrgyzstan | **+3.20°C** |
+### Data and execution
 
-Five-year rolling averages are used to reduce short-term fluctuations and highlight longer-term patterns.
+Attach the three Kaggle datasets:
+- [Global CO₂ Emissions by Country (1950-2024)](https://www.kaggle.com/datasets/lucalullo/global-co2-emissions-by-country-1950-2024)
+- [Global GHG Emissions by Country (1950-2024)](https://www.kaggle.com/datasets/lucalullo/global-ghg-gas-emissions-by-country-1950-2024)
+- [Global Mean Temperature by Country (1950-2024)](https://www.kaggle.com/datasets/lucalullo/global-mean-temperature-by-country-1950-2024)
 
-**Statistical correlations**
+The notebook reads their CSVs under `/kaggle/input/datasets/lucalullo/`. Dataset files are not included. Plotly outputs may render differently or require a compatible renderer in a local notebook environment.
 
-The analysis reports the following Pearson correlation coefficients:
+For the hosted environment, open the Kaggle notebook linked above. For local study, start Jupyter in the project directory:
 
-| Variables | Pearson correlation |
-|---|---:|
-| Global CO₂ emissions vs. mean temperature | **0.895** |
-| Global GHG emissions vs. mean temperature | **0.889** |
+```bash
+jupyter notebook
+```
 
-These correlations describe statistical associations between time-dependent aggregates. They do **not** establish direct causality or isolate the effects of individual climate drivers.
-
-## Data
-
-The analysis combines three datasets published on Kaggle:
-
-| Dataset | Contents |
-|---|---|
-| [Global Mean Temperature by Country (1950-2024)](https://www.kaggle.com/datasets/lucalullo/global-mean-temperature-by-country-1950-2024) | Country-level mean surface temperature records |
-| [Global CO₂ Emissions by Country (1950-2024)](https://www.kaggle.com/datasets/lucalullo/global-co2-emissions-by-country-1950-2024) | CO₂ emissions, per-capita indicators, and emission sources |
-| [Global GHG Emissions by Country (1950-2024)](https://www.kaggle.com/datasets/lucalullo/global-ghg-gas-emissions-by-country-1950-2024) | Greenhouse gas emissions by country |
-
-The datasets are available through Kaggle. Refer to their respective pages for access and applicable terms of use.
+Open [global-emissions-and-temperature-1950-2024.ipynb](global-emissions-and-temperature-1950-2024.ipynb). If paths, dependencies or runtime settings need adjustment, use a separate working copy. Keep the archived export unchanged.
 
 ## Repository structure
 
 ```text
 global-emissions-and-temperature-1950-2024/
 ├── README.md
-└── global-emissions-and-temperature-1950-2024.ipynb
+├── project-infographic.png
+├── global-emissions-and-temperature-1950-2024.ipynb
+├── .gitignore
+└── LICENSE
 ```
 
-The notebook contains the exploratory analysis, statistical comparisons, geographic visualizations, and interpretation of the climate datasets.
+## Documentation
 
-## Getting started
-
-The original notebook was developed for Kaggle, where the analysis and its associated datasets are available.
-
-**[Open the original Kaggle notebook](https://www.kaggle.com/code/lucalullo/global-emissions-and-temperature-1950-2024)**
-
-To run it locally:
-
-1. Download the three datasets linked above.
-2. Install dependencies: `python -m pip install pandas numpy matplotlib seaborn plotly jupyter`.
-3. Open `global-emissions-and-temperature-1950-2024.ipynb` in Jupyter.
-4. Make the downloaded datasets available to the notebook.
-5. Adjust any Kaggle-specific dataset paths to match your local file locations.
-
-These path adjustments are necessary only when the local environment differs from the original Kaggle setup.
+- [Project infographic](project-infographic.png) - visual overview, results and interpretation.
+- [Original notebook](global-emissions-and-temperature-1950-2024.ipynb) - archived implementation and saved outputs. Cell references in this README and infographic use one-based notebook positions, including Markdown cells. The Kaggle link may show a newer revision unless a specific version is linked.
 
 ## Limitations
 
-- The work is **descriptive exploratory analysis**, not a causal attribution study or a climate forecasting model.
-- Correlations between emissions and temperatures do **not** independently establish causation, particularly when comparing variables with long-term trends.
-- The reported mean temperature series should not automatically be interpreted as a standardized global temperature anomaly relative to a pre-industrial baseline.
-- Country-level temperature differences depend on dataset coverage, measurement definitions, and the selected reference years.
-- Temperature differences calculated from individual years may be influenced by short-term climate variability.
-- National emission totals and per-capita indicators describe different aspects of environmental pressure and should not be treated as interchangeable.
-- The analysis presents historical trends and statistical associations rather than formal causal tests or estimates of uncertainty.
-- The data cover **1950-2024**, not subsequent years.
+- Annual sums depend on the national records available; coverage and source definitions matter. Recent estimates may be provisional.
+- The temperature aggregate is an unweighted mean of national means, not an area-weighted global temperature anomaly or a pre-industrial baseline.
+- Endpoint changes and 30-year-normal differences measure different quantities; do not treat them as equivalent.
+- Levels share strong time trends; first differences and ADF tests are descriptive diagnostics and neither establish nor refute physical causality.
+- Territorial and consumption-based emissions describe different accounting boundaries; the latest consumption comparison uses 2023, not 2024.
 
-## Related work
+## Project status
 
-This analysis complements my work on exploratory data analysis, statistical visualization, and reproducible Python projects.
+Archived notebook experiment. The repository preserves the original Kaggle export, including its code, metadata and saved outputs. The documentation describes the archived run; it does not report a new experiment.
 
-**[GitHub profile](https://github.com/lucalullo) · [Kaggle profile](https://www.kaggle.com/lucalullo)**
+## Related projects
+
+- [Italy Water Losses & Global AI Water Use](https://github.com/lucalullo/italy-water-losses-global-ai-water-use-analysis)
+- [Italian Justice System Workload](https://github.com/lucalullo/italian-justice-system-analysis)
+
+## License
+
+This repository is licensed under the [MIT License](LICENSE). Third-party datasets and dependencies are subject to their respective terms.
 
 ## Author
 
 Created by [Luca Lullo](https://github.com/lucalullo).
+
+[Portfolio](https://www.lucalullo.dev/) · [Kaggle](https://www.kaggle.com/lucalullo) · [GitHub](https://github.com/lucalullo)
